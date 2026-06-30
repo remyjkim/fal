@@ -1,0 +1,10 @@
+{
+  "description": "fal.ai hosted MCP — 1,000+ image/video/audio models (Flux, Veo, Kling, Sora), curated 9-tool surface, authenticated with a bearer FAL_AI_API_KEY.",
+  "transport": "http",
+  "url": "https://mcp.fal.ai/mcp",
+  "headers": {
+    "Authorization": "Bearer ${FAL_AI_API_KEY}"
+  },
+  "optional": false,
+  "notes": "Requires FAL_AI_API_KEY (from https://fal.ai/dashboard/keys) in the agent's environment; injected via the Authorization header as ${FAL_AI_API_KEY} — never commit the literal. Needs drwn >= 0.6.0 (HTTP header rendering)."
+}
