@@ -19,19 +19,19 @@ and writes files. Confirm cost before submitting.
 3. If image-to-video or a reference is needed, `upload_file` the source and use the returned URL.
 4. Cost gate: `get_pricing`; show the estimate and inputs. Ask the user to confirm before submitting
    (see User-Ask Points).
-5. On approval, `submit_job` and capture the job id.
-6. Poll `check_job` at a sensible interval and report progress. If the user aborts or the job exceeds
-   an agreed timeout, `cancel_job`.
-7. On completion, `get_job_result`, download the video to the user's chosen path, and record
-   provenance (model, prompt, inputs, job id, cost, timestamp).
+5. On approval, `submit_job` and capture the returned request id together with the endpoint id.
+6. Poll `check_job` with `action: "status"` at a sensible interval and report progress. If the user
+   aborts or the job exceeds an agreed timeout, call `check_job` with `action: "cancel"`.
+7. On completion, call `check_job` with `action: "result"`, download the returned video to the user's
+   chosen path, and record provenance (model, prompt, inputs, request id, cost, timestamp).
 8. Report the saved path and provenance.
 
 ## User-Ask Points
 
 1. Before `submit_job`: confirm the model, inputs, and the `get_pricing` estimate.
-2. Before `cancel_job`: confirm cancellation when the user requests it.
+2. Before `check_job` with `action: "cancel"`: confirm cancellation when the user requests it.
 3. Before overwriting an existing file: confirm the output path.
 
 ## Wraps
 
-`get_model_schema`, `upload_file`, `get_pricing`, `submit_job`, `check_job`, `get_job_result`, `cancel_job`.
+`get_model_schema`, `upload_file`, `get_pricing`, `submit_job`, `check_job`.

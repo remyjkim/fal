@@ -1,10 +1,10 @@
 {
   "name": "@remyjkim/fal",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "fal.ai image/video/audio generation for any harness: the hosted fal MCP over 1,000+ models (Flux, Veo, Kling, Sora) authenticated with a bearer FAL_AI_API_KEY.",
   "servers": {
     "fal": {
-      "description": "fal.ai hosted MCP — 1,000+ image/video/audio models (Flux, Veo, Kling, Sora) via an 11-tool surface (discovery, sync run, async jobs, file upload), authenticated with a bearer FAL_AI_API_KEY.",
+      "description": "fal.ai hosted MCP — 1,000+ image/video/audio models (Flux, Veo, Kling, Sora) via a 9-tool surface (discovery, sync run, async jobs, file upload), authenticated with a bearer FAL_AI_API_KEY.",
       "transport": "http",
       "url": "https://mcp.fal.ai/mcp",
       "headers": {
@@ -18,6 +18,7 @@
   "harness": {
     "minVersion": "0.6.0"
   },
+  "lastValidatedWith": "0.9.0",
   "stability": "experimental",
   "skills": {
     "include": [
